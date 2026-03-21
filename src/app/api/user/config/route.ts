@@ -21,7 +21,7 @@ export async function GET() {
   }
 
   const { data, error } = await supabase
-    .from("user_configs")
+    .from("solarcast_user_configs")
     .select("*")
     .eq("user_id", session.user.email)
     .single();
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { error } = await supabase.from("user_configs").upsert(
+  const { error } = await supabase.from("solarcast_user_configs").upsert(
     {
       user_id: session.user.email,
       location: body.location || null,
